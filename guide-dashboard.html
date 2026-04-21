@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Guide Dashboard | SmartTour Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="guide-dashboard.css" />
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════
+       SIDEBAR
+       ═══════════════════════════════════════════ -->
+  <aside class="gd-sidebar" id="sidebar">
+    <div class="gd-sidebar-header">
+      <div class="gd-logo">
+        <span class="gd-logo-icon">🧭</span>
+        <span class="gd-logo-text">SmartTour</span>
+      </div>
+      <button class="gd-close-sidebar" id="closeSidebar">✕</button>
+    </div>
+
+    <div class="gd-profile-card">
+      <div class="gd-avatar" id="sideAvatar">G</div>
+      <div class="gd-profile-info">
+        <span class="gd-profile-name" id="sideName">Tour Guide</span>
+        <span class="gd-profile-email" id="sideEmail">guide@email.com</span>
+      </div>
+    </div>
+
+    <nav class="gd-nav">
+      <button class="gd-nav-item active" data-tab="dashboard">
+        <span class="gd-nav-icon">📊</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="gd-nav-item" data-tab="bookings">
+        <span class="gd-nav-icon">📋</span>
+        <span>My Bookings</span>
+        <span class="gd-badge" id="bookingsBadge">0</span>
+      </button>
+      <button class="gd-nav-item" data-tab="reviews">
+        <span class="gd-nav-icon">⭐</span>
+        <span>Reviews</span>
+      </button>
+      <button class="gd-nav-item" data-tab="settings">
+        <span class="gd-nav-icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="gd-sidebar-footer">
+      <button class="gd-availability-toggle" id="availabilityToggle">
+        <span class="gd-toggle-dot"></span>
+        <span id="availabilityText">Available</span>
+      </button>
+      <a href="index.html" class="gd-logout" id="logoutBtn">🚪 Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════ -->
+  <main class="gd-main">
+    <!-- Header -->
+    <header class="gd-header">
+      <button class="gd-hamburger" id="hamburger">☰</button>
+      <div class="gd-header-left">
+        <h1 class="gd-page-title">Guide Dashboard</h1>
+      </div>
+      <div class="gd-header-right">
+        <div class="gd-notifications">
+          <button class="gd-notif-btn" id="notifBtn">🔔<span class="gd-notif-dot" id="notifDot"></span></button>
+        </div>
+        <div class="gd-header-profile">
+          <div class="gd-avatar-sm" id="headerAvatar">G</div>
+          <span class="gd-header-name" id="headerName">Guide</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         TAB: DASHBOARD
+         ═══════════════════════════════════════════ -->
+    <section class="gd-tab active" id="tab-dashboard">
+      <div class="gd-welcome">
+        <span class="gd-welcome-badge">🧭 Tour Guide Portal</span>
+        <h2 id="welcomeMsg">Welcome back, Guide!</h2>
+        <p>Manage your bookings, view customer reviews, and grow your reputation.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="gd-stats-grid">
+        <div class="gd-stat-card">
+          <div class="gd-stat-icon blue">📋</div>
+          <div class="gd-stat-info">
+            <span class="gd-stat-value" id="sTotalBookings">0</span>
+            <span class="gd-stat-label">Total Bookings</span>
+          </div>
+        </div>
+        <div class="gd-stat-card">
+          <div class="gd-stat-icon orange">⏳</div>
+          <div class="gd-stat-info">
+            <span class="gd-stat-value" id="sPending">0</span>
+            <span class="gd-stat-label">Pending Requests</span>
+          </div>
+        </div>
+        <div class="gd-stat-card">
+          <div class="gd-stat-icon green">✅</div>
+          <div class="gd-stat-info">
+            <span class="gd-stat-value" id="sAccepted">0</span>
+            <span class="gd-stat-label">Accepted</span>
+          </div>
+        </div>
+        <div class="gd-stat-card">
+          <div class="gd-stat-icon purple">⭐</div>
+          <div class="gd-stat-info">
+            <span class="gd-stat-value" id="sRating">0.0</span>
+            <span class="gd-stat-label">Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Requests -->
+      <div class="gd-section">
+        <div class="gd-section-header">
+          <h3>🔔 Pending Booking Requests</h3>
+        </div>
+        <div class="gd-card-grid" id="pendingGrid">
+          <div class="gd-empty-state">
+            <div class="gd-empty-icon">✨</div>
+            <p>No pending requests</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         TAB: BOOKINGS
+         ═══════════════════════════════════════════ -->
+    <section class="gd-tab" id="tab-bookings">
+      <div class="gd-section">
+        <div class="gd-section-header">
+          <h3>📋 All My Bookings</h3>
+          <div class="gd-filter-tabs" id="filterTabs">
+            <button class="gd-ftab active" data-filter="all">All</button>
+            <button class="gd-ftab" data-filter="PENDING">Pending</button>
+            <button class="gd-ftab" data-filter="ACCEPTED">Accepted</button>
+            <button class="gd-ftab" data-filter="REJECTED">Rejected</button>
+          </div>
+        </div>
+        <div class="gd-bookings-list" id="bookingsList">
+          <div class="gd-empty-state">
+            <div class="gd-empty-icon">📋</div>
+            <p>No bookings yet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         TAB: REVIEWS
+         ═══════════════════════════════════════════ -->
+    <section class="gd-tab" id="tab-reviews">
+      <div class="gd-section">
+        <div class="gd-section-header">
+          <h3>⭐ Customer Reviews</h3>
+        </div>
+        <div class="gd-reviews-summary">
+          <div class="gd-rating-big">
+            <span class="gd-rating-number" id="ratingBig">0.0</span>
+            <div class="gd-rating-stars">★★★★★</div>
+            <span class="gd-rating-count">(<span id="reviewCount">0</span> reviews)</span>
+          </div>
+        </div>
+        <div class="gd-reviews-list" id="reviewsList">
+          <div class="gd-empty-state">
+            <div class="gd-empty-icon">⭐</div>
+            <p>No reviews yet. Complete tours to receive reviews!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         TAB: SETTINGS
+         ═══════════════════════════════════════════ -->
+    <section class="gd-tab" id="tab-settings">
+      <div class="gd-section">
+        <div class="gd-section-header">
+          <h3>⚙️ Profile Settings</h3>
+        </div>
+        <form class="gd-settings-form" id="settingsForm">
+          <div class="gd-form-row">
+            <div class="gd-form-group">
+              <label>Full Name</label>
+              <input type="text" id="settingName" placeholder="Your name" />
+            </div>
+            <div class="gd-form-group">
+              <label>Phone</label>
+              <input type="tel" id="settingPhone" placeholder="+94 77 xxx xxxx" />
+            </div>
+          </div>
+          <div class="gd-form-row">
+            <div class="gd-form-group">
+              <label>Specialization</label>
+              <input type="text" id="settingSpecialization" placeholder="e.g., Wildlife, History" />
+            </div>
+            <div class="gd-form-group">
+              <label>Languages</label>
+              <input type="text" id="settingLanguages" placeholder="e.g., English, Sinhala, Tamil" />
+            </div>
+          </div>
+          <div class="gd-form-group">
+            <label>Primary Location</label>
+            <input type="text" id="settingLocation" placeholder="e.g., Colombo, Kandy" />
+          </div>
+          <button type="submit" class="gd-btn primary">💾 Save Changes</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       BOOKING DETAIL MODAL
+       ═══════════════════════════════════════════ -->
+  <div class="gd-modal" id="detailModal">
+    <div class="gd-modal-content">
+      <button class="gd-modal-close" id="closeModal">✕</button>
+      <h3 id="detailTitle">Booking Details</h3>
+      <div class="gd-detail-body" id="detailBody"></div>
+      <div class="gd-detail-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="gd-overlay"></div>
+
+  <!-- Toast -->
+  <div class="gd-toast" id="toast"></div>
+
+  <script src="guide-dashboard.js?v=3"></script>
+</body>
+</html>

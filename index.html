@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Tourist Guide & Trip Booking System - Sri Lanka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <!-- Hero Video Background -->
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1920&q=80">
+        <source src="video4new.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+
+      <nav class="top-nav">
+        <div class="brand">Smart<span>Tour</span></div>
+        <div class="nav-links">
+          <a href="#packages">Packages</a>
+          <a href="#guides">Guides</a>
+          <a href="admin.html" class="admin-link">🔐 Admin</a>
+        </div>
+        <!-- Auth button / Profile dropdown -->
+        <div class="nav-auth" id="navAuth">
+          <button class="btn-signin" id="navSignIn" onclick="openAuthModal()">Sign In</button>
+          <div class="profile-dropdown" id="profileDropdown" style="display:none">
+            <button class="profile-btn" id="profileBtn">
+              <span class="profile-avatar" id="profileAvatar">U</span>
+              <span class="profile-name" id="profileName">User</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="profile-menu" id="profileMenu">
+              <div class="profile-menu-header">
+                <span class="profile-menu-name" id="menuName">User</span>
+                <span class="profile-menu-email" id="menuEmail">user@email.com</span>
+              </div>
+              <hr>
+              <button onclick="goToProfile('dashboard')">👤 My Dashboard</button>
+              <button onclick="goToProfile('trips')">📋 My Trips</button>
+              <button onclick="goToProfile('reviews')">⭐ My Reviews</button>
+              <button onclick="goToProfile('payments')">💳 Payments</button>
+              <hr>
+              <button onclick="logoutCustomer()">🚪 Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Left Glass Card -->
+      <div class="hero-content">
+        <div class="hero-card-left glass">
+          <p class="hero-script">Visit</p>
+          <h1 class="hero-display">Sri Lanka</h1>
+          <p class="hero-desc">
+            Take your next trip to one of the most gorgeous islands in
+            the world. The Pearl of the Indian Ocean is a land full of
+            exotic wildlife, nature, culture and smiles.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-visit" id="planTripBtn">Let's Visit</button>
+            <button class="btn-dest" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">Top Destinations</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll down indicator -->
+      <div class="hero-scroll-text" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+
+      <!-- Right Side Vertical Tabs -->
+      <div class="hero-side-tabs">
+        <a href="#packages" class="side-tab">Top Destinations</a>
+        <a href="#guides" class="side-tab">Learn</a>
+        <a href="#" class="side-tab" onclick="document.querySelector('.chatbot-fab').click();return false;">What Other's Say</a>
+      </div>
+
+      <!-- Center Bottom Icon -->
+      <div class="hero-scroll-icon" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Sticky Video Background -->
+      <div class="main-video-wrap">
+        <video class="main-bg-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80">
+          <source src="v7 2.mov" type="video/mp4" />
+        </video>
+        <div class="main-bg-overlay"></div>
+      </div>
+
+      <!-- All content sections -->
+      <div class="main-sections">
+        <!-- ══ FEATURED PACKAGES ══ -->
+        <section class="section reveal" id="packages">
+        <div class="section-head">
+          <div>
+            <p class="section-tag">Explore Sri Lanka</p>
+            <h2>Featured Tour Packages</h2>
+          </div>
+          <div class="carousel-controls">
+            <button class="icon-btn" id="prevPackage" aria-label="Previous package">◀</button>
+            <button class="icon-btn" id="nextPackage" aria-label="Next package">▶</button>
+          </div>
+        </div>
+
+        <div class="package-carousel" id="packageCarousel">
+          <article class="pkg-card" onclick="window.location.href='package-details.html?id=1'" style="cursor:pointer">
+            <div class="pkg-img">
+              <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&q=80" alt="Golden Coast" loading="lazy" />
+              <span class="pkg-badge">Popular</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-tags"><span>🏖️ Beach</span><span>🌅 Sunset</span></div>
+              <h3>Golden Coast Escape</h3>
+              <p>Bentota • Mirissa • Galle Fort • Sunset Cruise</p>
+              <div class="pkg-footer">
+                <div class="pkg-meta"><span>📅 4 Days</span><span>⭐ 4.8</span></div>
+                <div class="pkg-price">LKR 82,000</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" onclick="window.location.href='package-details.html?id=2'" style="cursor:pointer">
+            <div class="pkg-img">
+              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Sigiriya" loading="lazy" />
+              <span class="pkg-badge hot">Hot</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-tags"><span>🏛️ Heritage</span><span>🐘 Safari</span></div>
+              <h3>Sigiriya Heritage Trail</h3>
+              <p>Sigiriya • Dambulla • Minneriya Safari • Village Tour</p>
+              <div class="pkg-footer">
+                <div class="pkg-meta"><span>📅 3 Days</span><span>⭐ 4.9</span></div>
+                <div class="pkg-price">LKR 65,000</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" onclick="window.location.href='package-details.html?id=3'" style="cursor:pointer">
+            <div class="pkg-img">
+              <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80" alt="Hill Country" loading="lazy" />
+              <span class="pkg-badge">Scenic</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-tags"><span>🚂 Train</span><span>🍵 Tea</span></div>
+              <h3>Hill Country Rail Journey</h3>
+              <p>Kandy • Nuwara Eliya • Ella Nine Arch Bridge</p>
+              <div class="pkg-footer">
+                <div class="pkg-meta"><span>📅 5 Days</span><span>⭐ 4.9</span></div>
+                <div class="pkg-price">LKR 94,000</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" onclick="window.location.href='package-details.html?id=4'" style="cursor:pointer">
+            <div class="pkg-img">
+              <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Wildlife Safari" loading="lazy" />
+              <span class="pkg-badge hot">New</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-tags"><span>🦁 Wildlife</span><span>🌿 Eco</span></div>
+              <h3>Wildlife & Nature Safari</h3>
+              <p>Wilpattu • Yala • Udawalawe • Eco Lodge</p>
+              <div class="pkg-footer">
+                <div class="pkg-meta"><span>📅 4 Days</span><span>⭐ 4.7</span></div>
+                <div class="pkg-price">LKR 99,000</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ══ WHY CHOOSE US ══ -->
+      <section class="section reveal" id="why">
+        <div class="section-head center">
+          <div>
+            <p class="section-tag">Why Smart Tour?</p>
+            <h2>Everything You Need for the Perfect Trip</h2>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>100% Verified Guides</h3>
+            <p>Every guide is background-checked and certified by the Sri Lanka Tourism Board.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Trip Planner</h3>
+            <p>Get instant personalized itinerary suggestions powered by our smart chatbot.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💳</div>
+            <h3>Secure Payments</h3>
+            <p>Book with confidence via encrypted payments with instant PDF confirmations.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌏</div>
+            <h3>Local Expertise</h3>
+            <p>Curated packages from local experts who know Sri Lanka's hidden gems.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ VERIFIED GUIDES ══ -->
+      <section class="section reveal" id="guides">
+        <div class="section-head">
+          <div>
+            <p class="section-tag">Expert Local Knowledge</p>
+            <h2>Verified Tour Guides</h2>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="gd-card">
+            <div class="gd-img">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Afzal H." loading="lazy" />
+              <span class="gd-status online"></span>
+            </div>
+            <div class="gd-body">
+              <h3>Afzal H.</h3>
+              <p class="gd-spec">🦁 Wildlife Specialist</p>
+              <p class="gd-lang">English • Tamil</p>
+              <div class="gd-footer">
+                <div class="gd-rating">⭐ 4.9 <span>(214 reviews)</span></div>
+                <button class="gd-book" onclick="document.getElementById('chatbotFab').click()">Book</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gd-card">
+            <div class="gd-img">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Nethmi R." loading="lazy" />
+              <span class="gd-status online"></span>
+            </div>
+            <div class="gd-body">
+              <h3>Nethmi R.</h3>
+              <p class="gd-spec">🏛️ Culture & History</p>
+              <p class="gd-lang">English • Sinhala</p>
+              <div class="gd-footer">
+                <div class="gd-rating">⭐ 4.8 <span>(176 reviews)</span></div>
+                <button class="gd-book" onclick="document.getElementById('chatbotFab').click()">Book</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gd-card">
+            <div class="gd-img">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Pradeep J." loading="lazy" />
+              <span class="gd-status online"></span>
+            </div>
+            <div class="gd-body">
+              <h3>Pradeep J.</h3>
+              <p class="gd-spec">⛰️ Adventure Trails</p>
+              <p class="gd-lang">English • Hindi</p>
+              <div class="gd-footer">
+                <div class="gd-rating">⭐ 4.9 <span>(201 reviews)</span></div>
+                <button class="gd-book" onclick="document.getElementById('chatbotFab').click()">Book</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gd-card">
+            <div class="gd-img">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Shalini M." loading="lazy" />
+              <span class="gd-status"></span>
+            </div>
+            <div class="gd-body">
+              <h3>Shalini M.</h3>
+              <p class="gd-spec">💎 Luxury Tours</p>
+              <p class="gd-lang">English • French</p>
+              <div class="gd-footer">
+                <div class="gd-rating">⭐ 4.7 <span>(150 reviews)</span></div>
+                <button class="gd-book" onclick="document.getElementById('chatbotFab').click()">Book</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ══ GALLERY STRIP ══ -->
+      <section class="section reveal">
+        <div class="section-head center">
+          <div>
+            <p class="section-tag">Captured Moments</p>
+            <h2>Sri Lanka Through Our Lens</h2>
+          </div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=500&q=80" alt="Beach" loading="lazy" /><div class="gallery-label">Tropical Beaches</div></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=500&q=80" alt="Temple" loading="lazy" /><div class="gallery-label">Ancient Temples</div></div>
+          <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500&q=80" alt="Mountains" loading="lazy" /><div class="gallery-label">Mountain Trails</div></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&q=80" alt="Wildlife" loading="lazy" /><div class="gallery-label">Wildlife Safari</div></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Coastline" loading="lazy" /><div class="gallery-label">Golden Coastline</div></div>
+        </div>
+      </section>
+
+      <!-- ══ CUSTOMER REVIEWS ══ -->
+      <section class="section reveal" id="reviews">
+        <div class="section-head center">
+          <div>
+            <p class="section-tag">What Our Travelers Say</p>
+            <h2>Customer Reviews</h2>
+          </div>
+        </div>
+        <div class="reviews-container" id="reviewsContainer">
+          <!-- Reviews will be loaded dynamically -->
+          <div class="reviews-loading">Loading reviews...</div>
+        </div>
+        <div class="reviews-form-wrapper" id="reviewFormWrapper" style="display:none;">
+          <h3>Share Your Experience</h3>
+          <form id="reviewForm" class="review-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="reviewName" required placeholder="Enter your name">
+              </div>
+              <div class="form-group">
+                <label>Rating</label>
+                <div class="star-rating" id="starRating">
+                  <span data-value="1">★</span>
+                  <span data-value="2">★</span>
+                  <span data-value="3">★</span>
+                  <span data-value="4">★</span>
+                  <span data-value="5">★</span>
+                </div>
+                <input type="hidden" id="reviewRating" value="5">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Your Review</label>
+              <textarea id="reviewComment" required placeholder="Tell us about your experience..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-submit-review">Submit Review</button>
+          </form>
+        </div>
+        <div class="reviews-login-prompt" id="reviewLoginPrompt">
+          <p>🔐 <a href="#" onclick="openLoginModal(); return false;">Login</a> to share your review</p>
+        </div>
+      </section>
+
+      <!-- ══ CTA BANNER ══ -->
+      <section class="cta-banner reveal">
+        <div class="cta-bg">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=80" alt="" loading="lazy" />
+        </div>
+        <div class="cta-overlay"></div>
+        <div class="cta-content">
+          <h2>Ready for Your Sri Lanka Adventure?</h2>
+          <p>Book your dream tour today and experience the Pearl of the Indian Ocean.</p>
+          <div class="cta-btns">
+            <a href="admin.html" class="cta-btn primary">Go to Dashboard</a>
+            <button class="cta-btn secondary" onclick="document.getElementById('chatbotFab').click()">Ask AI Assistant</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ FOOTER ══ -->
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="brand footer-brand">Smart<span>Tour</span></div>
+            <p>The #1 AI-powered travel platform for exploring Sri Lanka. Verified guides, curated tours, and seamless bookings.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#packages">Tour Packages</a>
+            <a href="#guides">Our Guides</a>
+            <a href="admin.html">Dashboard</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="#">support@smarttour.lk</a>
+            <a href="#">+94 11 234 5678</a>
+            <a href="#">Colombo, Sri Lanka</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 SmartTour Sri Lanka. All rights reserved.</p>
+        </div>
+      </footer>
+      </div><!-- /.main-sections -->
+    </main>
+
+    <div class="chatbot-wrap">
+      <button class="chatbot-fab" id="chatbotFab" aria-label="Open AI Chatbot">
+        <span class="fab-icon">✦</span>
+        <span class="fab-pulse"></span>
+      </button>
+
+      <section class="chat-window" id="chatWindow" aria-live="polite">
+        <!-- Header -->
+        <header class="chat-header">
+          <div class="chat-header-left">
+            <div class="chat-avatar">
+              <span class="avatar-emoji">🤖</span>
+              <span class="avatar-status"></span>
+            </div>
+            <div class="chat-header-info">
+              <h3>SmartTour AI</h3>
+              <span class="chat-status-text">Online · Instant replies</span>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button class="chat-action-btn" id="clearChat" title="Clear chat">🗑</button>
+            <button class="chat-action-btn" id="closeChat" title="Close">✕</button>
+          </div>
+        </header>
+
+        <!-- Body -->
+        <div class="chat-body" id="chatBody">
+          <!-- Welcome card -->
+          <div class="chat-welcome">
+            <div class="welcome-icon">🌴</div>
+            <h4>Welcome to SmartTour AI</h4>
+            <p>Your personal Sri Lanka travel assistant. Ask me anything about destinations, packages, bookings, or guides!</p>
+          </div>
+
+          <div class="bubble bot">
+            <div class="bot-avatar">🤖</div>
+            <div class="bubble-content">
+              <p>Hi there! 👋 I'm your Smart Travel AI assistant. How can I help you plan your Sri Lanka adventure?</p>
+              <span class="bubble-time" data-time="now"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="chat-quick-actions" id="chatQuickActions">
+          <button class="quick-chip" data-msg="Show me beach packages">🏖️ Beaches</button>
+          <button class="quick-chip" data-msg="Tell me about Sigiriya">🏛️ Sigiriya</button>
+          <button class="quick-chip" data-msg="I want a wildlife safari">🦁 Safari</button>
+          <button class="quick-chip" data-msg="Hill country train ride">🚂 Train</button>
+          <button class="quick-chip" data-msg="Find me a tour guide">🧭 Guides</button>
+          <button class="quick-chip" data-msg="What's the cheapest package?">💰 Budget</button>
+        </div>
+
+        <!-- Input -->
+        <form class="chat-input" id="chatForm">
+          <div class="chat-input-wrap">
+            <input type="text" id="chatText" placeholder="Type your message..." required autocomplete="off" />
+            <button type="submit" class="chat-send-btn" id="chatSendBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </button>
+          </div>
+          <span class="chat-powered">Powered by SmartTour AI Engine</span>
+        </form>
+      </section>
+    </div>
+
+    <!-- ═══ AUTH MODAL (Signup / Login) ═══ -->
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-card">
+        <!-- LEFT BRANDING PANEL -->
+        <div class="auth-brand">
+          <div class="auth-brand-content">
+            <div class="auth-brand-logo">✦ Sri Lanka Tours</div>
+            <h2>Your Next Adventure Starts Here</h2>
+            <p>Discover ancient temples, pristine beaches, misty tea hills, and unforgettable wildlife safaris.</p>
+            <div class="auth-brand-features">
+              <div class="auth-brand-feature">
+                <span class="abf-icon">✈️</span>
+                <span>500+ Tour Packages</span>
+              </div>
+              <div class="auth-brand-feature">
+                <span class="abf-icon">⭐</span>
+                <span>Verified Local Guides</span>
+              </div>
+              <div class="auth-brand-feature">
+                <span class="abf-icon">🛡️</span>
+                <span>Secure Booking</span>
+              </div>
+            </div>
+          </div>
+          <div class="auth-brand-pattern"></div>
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+        <div class="auth-form-panel">
+          <button class="auth-close" id="authClose">&times;</button>
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign In</button>
+            <button class="auth-tab" data-tab="signup">Sign Up</button>
+            <button class="auth-tab" data-tab="guide">Tour Guide</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form class="auth-form" id="loginForm">
+            <div class="auth-header">
+              <h3>Welcome Back</h3>
+              <p>Sign in to continue your Sri Lanka adventure</p>
+            </div>
+            <div class="auth-field">
+              <label>Email Address</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                <input type="email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Password</label>
+              <div class="input-icon-wrap password-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                <input type="password" name="password" placeholder="••••••••" required />
+                <button type="button" class="pw-toggle" onclick="togglePw(this)">👁️</button>
+              </div>
+            </div>
+            <div class="auth-error" id="loginError"></div>
+            <button type="submit" class="auth-submit">
+              <span>Sign In</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="auth-divider"><span>or</span></div>
+            <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('signup');return false;">Create one free</a></p>
+          </form>
+
+          <!-- SIGNUP FORM -->
+          <form class="auth-form" id="signupForm" style="display:none">
+            <div class="auth-header">
+              <h3>Create Account</h3>
+              <p>Start planning your dream Sri Lanka trip</p>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label>Full Name</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                  <input type="text" name="fullName" placeholder="John Doe" required />
+                </div>
+              </div>
+              <div class="auth-field">
+                <label>Phone</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                  <input type="tel" name="phone" placeholder="+94 77 123 4567" />
+                </div>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Email Address</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                <input type="email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Country</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 012-2h.07a6.012 6.012 0 01.913 2.027 2 2 0 01-1.983 2v1a2 2 0 01-2 2H9a2 2 0 00-2 2v.5A6.003 6.003 0 014.332 8.027z" clip-rule="evenodd"/></svg>
+                <input type="text" name="country" placeholder="Sri Lanka" />
+              </div>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label>Password</label>
+                <div class="input-icon-wrap password-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                  <input type="password" name="password" placeholder="Min 6 chars" required minlength="6" />
+                  <button type="button" class="pw-toggle" onclick="togglePw(this)">👁️</button>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label>Confirm Password</label>
+                <div class="input-icon-wrap password-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                  <input type="password" name="confirmPassword" placeholder="••••••••" required />
+                  <button type="button" class="pw-toggle" onclick="togglePw(this)">👁️</button>
+                </div>
+              </div>
+            </div>
+            <div class="auth-error" id="signupError"></div>
+            <button type="submit" class="auth-submit">
+              <span>Create Account</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+            <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login');return false;">Sign In</a></p>
+          </form>
+
+          <!-- GUIDE LOGIN FORM -->
+          <form class="auth-form" id="guideForm" style="display:none">
+            <div class="auth-header">
+              <h3>🧭 Tour Guide Portal</h3>
+              <p>Access your guide dashboard to manage bookings</p>
+            </div>
+            <div class="auth-field">
+              <label>Email Address</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                <input type="email" name="email" placeholder="guide@email.com" required />
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Password</label>
+              <div class="input-icon-wrap password-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                <input type="password" name="password" placeholder="••••••••" required />
+                <button type="button" class="pw-toggle" onclick="togglePw(this)">👁️</button>
+              </div>
+            </div>
+            <div class="auth-error" id="guideError"></div>
+            <button type="submit" class="auth-submit" style="background:linear-gradient(135deg,#f59e0b,#f97316)">
+              <span>Sign In as Guide</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="auth-divider"><span>or</span></div>
+            <p class="auth-switch">Want to become a guide? <a href="#" onclick="switchTab('guideSignup');return false;">Register here</a></p>
+          </form>
+
+          <!-- GUIDE SIGNUP FORM -->
+          <form class="auth-form" id="guideSignupForm" style="display:none">
+            <div class="auth-header">
+              <h3>🧭 Become a Tour Guide</h3>
+              <p>Join our network of professional guides</p>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label>Full Name</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                  <input type="text" name="name" placeholder="Your Name" required />
+                </div>
+              </div>
+              <div class="auth-field">
+                <label>Phone</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                  <input type="tel" name="phone" placeholder="+94 77 123 4567" />
+                </div>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Email Address</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                <input type="email" name="email" placeholder="guide@email.com" required />
+              </div>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label>Specialization</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+                  <input type="text" name="specialization" placeholder="Wildlife, History, etc." />
+                </div>
+              </div>
+              <div class="auth-field">
+                <label>Languages</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 2a1 1 0 011 1v1h3a1 1 0 110 2H9.578a18.87 18.87 0 01-1.724 4.78c.29.354.596.696.914 1.026a1 1 0 11-1.44 1.389c-.188-.196-.373-.396-.554-.6a19.098 19.098 0 01-3.107 3.567 1 1 0 01-1.334-1.49 17.087 17.087 0 003.13-3.733 18.992 18.992 0 01-1.487-2.494 1 1 0 111.79-.89c.234.47.489.928.764 1.372.417-.934.752-1.913.997-2.927H3a1 1 0 110-2h3V3a1 1 0 011-1zm6 6a1 1 0 01.894.553l2.991 5.982a.869.869 0 01.02.037l.99 1.98a1 1 0 11-1.79.895L15.383 16h-4.764l-.724 1.447a1 1 0 11-1.788-.894l.99-1.98.019-.038 2.99-5.982A1 1 0 0113 8zm-1.382 6h2.764L13 11.236 11.618 14z" clip-rule="evenodd"/></svg>
+                  <input type="text" name="languages" placeholder="English, Sinhala, etc." />
+                </div>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Primary Location</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                <input type="text" name="location" placeholder="Colombo, Kandy, etc." />
+              </div>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label>Password</label>
+                <div class="input-icon-wrap password-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                  <input type="password" name="password" placeholder="Min 6 chars" required minlength="6" />
+                  <button type="button" class="pw-toggle" onclick="togglePw(this)">👁️</button>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label>Confirm Password</label>
+                <div class="input-icon-wrap password-wrap">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                  <input type="password" name="confirmPassword" placeholder="••••••••" required />
+                  <button type="button" class="pw-toggle" onclick="togglePw(this)">👁️</button>
+                </div>
+              </div>
+            </div>
+            <div class="auth-error" id="guideSignupError"></div>
+            <button type="submit" class="auth-submit" style="background:linear-gradient(135deg,#f59e0b,#f97316)">
+              <span>Register as Guide</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+            <p class="auth-switch">Already registered? <a href="#" onclick="switchTab('guide');return false;">Sign In</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ BOOKING MODAL ═══ -->
+    <div class="modal" id="bookingModal" role="dialog" aria-modal="true">
+      <div class="modal-card glass">
+        <button class="auth-close" id="closeModal">&times;</button>
+        <h3>🏝️ Book This Package</h3>
+
+        <!-- Progress Stepper -->
+        <div class="booking-progress">
+          <div class="progress-step active" data-step="1">
+            <div class="step-number">1</div>
+            <div class="step-label">Package Selected</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="2">
+            <div class="step-number">2</div>
+            <div class="step-label">Choose Guide</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="3">
+            <div class="step-number">3</div>
+            <div class="step-label">Booking Details</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="4">
+            <div class="step-number">4</div>
+            <div class="step-label">Confirm</div>
+          </div>
+        </div>
+
+        <div class="booking-pkg-info">
+          <p>Destination: <strong id="bookPkgTitle">Sigiriya Heritage Trail</strong></p>
+          <p>Duration: <strong id="bookPkgDays">3 Days</strong></p>
+          <p>Price: <strong id="bookPkgPrice">LKR 65,000</strong></p>
+        </div>
+
+        <!-- Step 1: Package Confirmation (Always visible) -->
+        <div class="booking-step" id="step1" style="display: none;">
+          <div class="step-content">
+            <p class="step-message">✅ Package Selected Successfully!</p>
+            <button type="button" class="btn-glow" onclick="nextBookingStep(2)">Continue to Select Guide</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Select Tour Guide -->
+        <div class="booking-step" id="step2" style="display: none;">
+          <div class="auth-field">
+            <label>Select Your Tour Guide</label>
+            <select id="guideSelect" name="guideId" required>
+              <option value="">Loading guides...</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-ghost" onclick="prevBookingStep(1)">Back</button>
+            <button type="button" class="btn-glow" onclick="nextBookingStep(3)">Continue to Booking Details</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Booking Details -->
+        <div class="booking-step" id="step3" style="display:block;">
+          <form id="bookingForm">
+            <input type="hidden" id="bookPkgId" />
+            <input type="hidden" id="selectedGuideId" />
+            <div class="auth-row">
+              <div class="auth-field">
+                <label>Start Date</label>
+                <input type="date" name="startDate" required />
+              </div>
+              <div class="auth-field">
+                <label>End Date</label>
+                <input type="date" name="endDate" required />
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Number of Guests</label>
+              <input type="number" name="numberOfGuests" min="1" value="1" required />
+            </div>
+            <div class="auth-error" id="bookingError"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn-ghost" onclick="prevBookingStep(2)">Back</button>
+              <button type="submit" class="btn-glow">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <nav class="bottom-nav glass" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#packages">Packages</a>
+      <a href="#guides">Guides</a>
+      <a href="#admin">Admin</a>
+    </nav>
+
+    <script src="script.js?v=3"></script>
+  </body>
+</html>

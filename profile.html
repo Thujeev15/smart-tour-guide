@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard – Smart Tour Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <!-- ══════════ VIDEO BACKGROUND ══════════ -->
+  <div class="db-video-bg-wrap">
+    <video class="db-video-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1920&q=80">
+      <source src="video4new.mp4" type="video/mp4" />
+    </video>
+    <div class="db-video-overlay"></div>
+  </div>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="db-header">
+    <div class="db-header-left">
+      <button class="db-menu-toggle" id="menuToggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="index.html" class="db-logo">
+        <span class="db-logo-icon">🌴</span>
+        <span class="db-logo-text">Smart<b>Tour</b></span>
+      </a>
+    </div>
+    <div class="db-header-center">
+      <div class="db-search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search trips, bookings, destinations..." id="globalSearch">
+        <kbd>⌘K</kbd>
+      </div>
+    </div>
+    <div class="db-header-right">
+      <button class="db-hdr-icon-btn" id="themeToggle" title="Toggle Theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="db-hdr-icon-btn" id="notifBtn" title="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="db-notif-dot" id="notifDot"></span>
+      </button>
+      <div class="db-hdr-divider"></div>
+      <div class="db-user-menu" id="userMenuBtn">
+        <div class="db-user-avatar" id="headerAvatar">T</div>
+        <div class="db-user-info">
+          <span class="db-user-name" id="headerName">User</span>
+          <span class="db-user-role">Explorer</span>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <!-- User Dropdown -->
+      <div class="db-user-dropdown" id="userDropdown">
+        <div class="db-dropdown-header">
+          <div class="db-user-avatar sm" id="ddAvatar">T</div>
+          <div>
+            <strong id="ddName">User</strong>
+            <span id="ddEmail">user@email.com</span>
+          </div>
+        </div>
+        <div class="db-dropdown-divider"></div>
+        <button onclick="switchTab('settings')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg> Settings</button>
+        <button onclick="switchTab('payments')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Wallet</button>
+        <div class="db-dropdown-divider"></div>
+        <button class="danger" id="logoutBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ NOTIFICATION PANEL ══════════ -->
+  <div class="db-notif-panel" id="notifPanel">
+    <div class="db-notif-header">
+      <h3>Notifications</h3>
+      <button id="clearNotifs">Clear all</button>
+    </div>
+    <div class="db-notif-list" id="notifList">
+      <div class="db-notif-empty">No new notifications</div>
+    </div>
+  </div>
+
+  <!-- ══════════ LAYOUT ══════════ -->
+  <div class="db-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="db-sidebar" id="sidebar">
+      <div class="db-sidebar-user">
+        <div class="db-side-avatar" id="sideAvatar">T</div>
+        <h4 id="sideName">User</h4>
+        <span class="db-side-email" id="sideEmail">user@email.com</span>
+        <span class="db-member-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Member</span>
+      </div>
+      <nav class="db-nav">
+        <span class="db-nav-label">MAIN MENU</span>
+        <button class="db-nav-item active" data-tab="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="db-nav-item" data-tab="trips">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          <span>My Trips</span>
+          <span class="db-nav-badge" id="tripsBadge">0</span>
+        </button>
+        <button class="db-nav-item" data-tab="reviews">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Reviews</span>
+        </button>
+        <button class="db-nav-item" data-tab="payments">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Wallet</span>
+        </button>
+        <span class="db-nav-label" style="margin-top:12px">ACCOUNT</span>
+        <button class="db-nav-item" data-tab="settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <a href="index.html" class="db-nav-item" style="text-decoration:none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Back to Home</span>
+        </a>
+      </nav>
+      <!-- Sidebar Illustration CTA -->
+      <div class="db-sidebar-cta">
+        <div class="db-cta-art">
+          <div class="db-cta-circle c1"></div>
+          <div class="db-cta-circle c2"></div>
+          <div class="db-cta-emoji">🏝️</div>
+        </div>
+        <p>Plan your next<br>adventure today!</p>
+        <a href="index.html#packages" class="db-cta-btn">Explore Trips</a>
+      </div>
+    </aside>
+
+    <!-- ══════════ MAIN CONTENT ══════════ -->
+    <main class="db-main">
+
+      <!-- ═══════════════════════════════════ -->
+      <!--           DASHBOARD TAB            -->
+      <!-- ═══════════════════════════════════ -->
+      <section class="db-tab active" id="tab-dashboard">
+        <!-- Welcome Banner -->
+        <div class="db-welcome">
+          <div class="db-welcome-content">
+            <span class="db-welcome-badge">☀️ Good day!</span>
+            <h1 id="welcomeMsg">Welcome back, User!</h1>
+            <p>You have <strong id="upcomingCount">0</strong> upcoming trips. Ready to explore Sri Lanka?</p>
+            <a href="index.html#packages" class="db-welcome-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Book New Trip
+            </a>
+          </div>
+          <div class="db-welcome-art">
+            <div class="db-art-item a1">🗺️</div>
+            <div class="db-art-item a2">✈️</div>
+            <div class="db-art-item a3">🏖️</div>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="db-stats-row">
+          <div class="db-stat-card">
+            <div class="db-stat-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+            <div class="db-stat-info">
+              <span class="db-stat-num" id="sTotalTrips">0</span>
+              <span class="db-stat-label">Total Trips</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="db-stat-info">
+              <span class="db-stat-num" id="sConfirmed">0</span>
+              <span class="db-stat-label">Confirmed</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="db-stat-info">
+              <span class="db-stat-num" id="sPending">0</span>
+              <span class="db-stat-label">Pending</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="db-stat-info">
+              <span class="db-stat-num" id="sReviews">0</span>
+              <span class="db-stat-label">Reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Trips -->
+        <div class="db-section-head">
+          <h2>🚀 Upcoming Trips</h2>
+          <button class="db-see-all" onclick="switchTab('trips')">See All →</button>
+        </div>
+        <div class="db-card-grid" id="upcomingGrid">
+          <div class="db-empty-state">
+            <div class="db-empty-icon">🌍</div>
+            <h3>No upcoming trips</h3>
+            <p>Start exploring Sri Lanka and book your first adventure!</p>
+            <a href="index.html#packages" class="db-empty-btn">Browse Packages</a>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="db-section-head"><h2>⚡ Quick Actions</h2></div>
+        <div class="db-quick-grid">
+          <a href="index.html#packages" class="db-quick-card">
+            <div class="db-quick-icon orange">🏔️</div>
+            <div><strong>Book Trip</strong><span>Explore new destinations</span></div>
+          </a>
+          <a href="index.html#guides" class="db-quick-card">
+            <div class="db-quick-icon green">🗺️</div>
+            <div><strong>Find Guide</strong><span>Expert local guides</span></div>
+          </a>
+          <button class="db-quick-card" onclick="switchTab('reviews')">
+            <div class="db-quick-icon purple">⭐</div>
+            <div><strong>Write Review</strong><span>Share your experience</span></div>
+          </button>
+          <button class="db-quick-card" onclick="switchTab('settings')">
+            <div class="db-quick-icon blue">⚙️</div>
+            <div><strong>Settings</strong><span>Manage your account</span></div>
+          </button>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="db-section-head"><h2>📋 Recent Activity</h2></div>
+        <div class="db-card">
+          <div class="db-activity-list" id="activityFeed">
+            <div class="db-empty-state sm">
+              <p>No recent activity yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════ -->
+      <!--           MY TRIPS TAB             -->
+      <!-- ═══════════════════════════════════ -->
+      <section class="db-tab" id="tab-trips">
+        <div class="db-tab-top">
+          <div>
+            <h1>My Trips</h1>
+            <p class="db-tab-subtitle">Manage and track all your tour bookings</p>
+          </div>
+          <div class="db-tab-controls">
+            <div class="db-view-toggle">
+              <button class="db-view-btn active" id="gridViewBtn" title="Grid View">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button class="db-view-btn" id="listViewBtn" title="List View">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="db-sort-select">
+              <select id="sortSelect">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="price-asc">Price: Low → High</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Filter Tabs -->
+        <div class="db-filter-tabs" id="filterTabs">
+          <button class="db-ftab active" data-filter="all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            All Trips
+          </button>
+          <button class="db-ftab" data-filter="PENDING">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Pending
+          </button>
+          <button class="db-ftab" data-filter="CONFIRMED">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Confirmed
+          </button>
+          <button class="db-ftab" data-filter="COMPLETED">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Completed
+          </button>
+          <button class="db-ftab" data-filter="CANCELLED">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Cancelled
+          </button>
+        </div>
+
+        <!-- Trip Cards Grid -->
+        <div class="db-card-grid" id="tripsGrid">
+          <div class="db-empty-state">
+            <div class="db-empty-icon">✈️</div>
+            <h3>No trips found</h3>
+            <p>Book your first Sri Lanka adventure now!</p>
+            <a href="index.html#packages" class="db-empty-btn">Browse Packages</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════ -->
+      <!--           REVIEWS TAB              -->
+      <!-- ═══════════════════════════════════ -->
+      <section class="db-tab" id="tab-reviews">
+        <div class="db-tab-top">
+          <div>
+            <h1>Reviews & Ratings</h1>
+            <p class="db-tab-subtitle">Share your travel experiences</p>
+          </div>
+        </div>
+
+        <!-- Review Stats -->
+        <div class="db-review-stats">
+          <div class="db-review-avg">
+            <span class="db-review-big" id="avgRating">0.0</span>
+            <div class="db-review-stars" id="avgStars">☆☆☆☆☆</div>
+            <span class="db-review-count" id="totalReviewCount">0 reviews</span>
+          </div>
+          <div class="db-rating-bars" id="ratingBars">
+            <div class="db-rbar"><span>5</span><div class="db-rbar-track"><div class="db-rbar-fill" style="width:0%"></div></div><span>0</span></div>
+            <div class="db-rbar"><span>4</span><div class="db-rbar-track"><div class="db-rbar-fill" style="width:0%"></div></div><span>0</span></div>
+            <div class="db-rbar"><span>3</span><div class="db-rbar-track"><div class="db-rbar-fill" style="width:0%"></div></div><span>0</span></div>
+            <div class="db-rbar"><span>2</span><div class="db-rbar-track"><div class="db-rbar-fill" style="width:0%"></div></div><span>0</span></div>
+            <div class="db-rbar"><span>1</span><div class="db-rbar-track"><div class="db-rbar-fill" style="width:0%"></div></div><span>0</span></div>
+          </div>
+        </div>
+
+        <!-- Write Review -->
+        <div class="db-card">
+          <div class="db-card-head">
+            <h2>✍️ Write a Review</h2>
+          </div>
+          <form id="reviewForm" class="db-form">
+            <div class="db-form-row">
+              <div class="db-field">
+                <label>Select Booking</label>
+                <select id="reviewBookingSelect" required><option value="">Choose a completed booking...</option></select>
+              </div>
+            </div>
+            <div class="db-field">
+              <label>Your Rating</label>
+              <div class="db-star-picker" id="starPicker">
+                <span class="db-star" data-v="1">★</span>
+                <span class="db-star" data-v="2">★</span>
+                <span class="db-star" data-v="3">★</span>
+                <span class="db-star" data-v="4">★</span>
+                <span class="db-star" data-v="5">★</span>
+                <span class="db-star-label" id="starLabel">Select a rating</span>
+              </div>
+              <input type="hidden" id="ratingValue" value="0">
+            </div>
+            <div class="db-field">
+              <label>Your Review</label>
+              <textarea id="reviewText" rows="4" placeholder="Tell us about your experience..." required></textarea>
+            </div>
+            <div class="db-form-actions">
+              <button type="submit" class="db-btn primary">Submit Review</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Past Reviews -->
+        <div class="db-section-head"><h2>Your Reviews</h2></div>
+        <div id="reviewsList" class="db-reviews-grid">
+          <div class="db-empty-state sm"><p>You haven't written any reviews yet.</p></div>
+        </div>
+
+        <!-- File a Complaint -->
+        <div class="db-card" style="margin-top: 2rem; border-left: 4px solid #ef4444;">
+          <div class="db-card-head">
+            <h2>⚠️ File a Complaint</h2>
+            <p>Report an issue with your tour guide or experience</p>
+          </div>
+          <form id="complaintForm" class="db-form">
+            <div class="db-form-row">
+              <div class="db-field">
+                <label>Select Booking</label>
+                <select id="complaintBookingSelect" required>
+                  <option value="">Choose a booking...</option>
+                </select>
+              </div>
+              <div class="db-field">
+                <label>Type</label>
+                <select id="complaintType" required>
+                  <option value="COMPLAINT">Complaint</option>
+                  <option value="FEEDBACK">General Feedback</option>
+                </select>
+              </div>
+            </div>
+            <div class="db-field">
+              <label>Describe the Issue</label>
+              <textarea id="complaintMessage" rows="4" placeholder="Please describe what happened..." required></textarea>
+            </div>
+            <div class="db-form-actions">
+              <button type="submit" class="db-btn" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">Submit Complaint</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Your Complaints -->
+        <div class="db-section-head"><h2>Your Complaints</h2></div>
+        <div id="complaintsList" class="db-reviews-grid">
+          <div class="db-empty-state sm"><p>No complaints filed.</p></div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════ -->
+      <!--          WALLET / PAYMENTS TAB      -->
+      <!-- ═══════════════════════════════════ -->
+      <section class="db-tab" id="tab-payments">
+        <div class="db-tab-top">
+          <div>
+            <h1>Wallet & Payments</h1>
+            <p class="db-tab-subtitle">Track all your transactions</p>
+          </div>
+        </div>
+
+        <!-- Payment Summary Cards -->
+        <div class="db-pay-cards">
+          <div class="db-pay-card total">
+            <div class="db-pay-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+            <span class="db-pay-label">Total Spent</span>
+            <span class="db-pay-amount" id="payTotal">LKR 0</span>
+          </div>
+          <div class="db-pay-card pending">
+            <div class="db-pay-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span class="db-pay-label">Pending</span>
+            <span class="db-pay-amount" id="payPending">LKR 0</span>
+          </div>
+          <div class="db-pay-card refund">
+            <div class="db-pay-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></div>
+            <span class="db-pay-label">Refunded</span>
+            <span class="db-pay-amount" id="payRefunded">LKR 0</span>
+          </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="db-card">
+          <div class="db-card-head">
+            <h2>Transaction History</h2>
+          </div>
+          <div class="db-txn-table" id="txnTable">
+            <div class="db-empty-state sm"><p>No transactions found.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════ -->
+      <!--           SETTINGS TAB             -->
+      <!-- ═══════════════════════════════════ -->
+      <section class="db-tab" id="tab-settings">
+        <div class="db-tab-top">
+          <div>
+            <h1>Account Settings</h1>
+            <p class="db-tab-subtitle">Manage your profile and preferences</p>
+          </div>
+        </div>
+
+        <!-- Profile Completion -->
+        <div class="db-card db-profile-completion">
+          <div class="db-completion-info">
+            <h3>Complete Your Profile</h3>
+            <p>Fill in all details to get personalized recommendations</p>
+          </div>
+          <div class="db-completion-bar">
+            <div class="db-progress-track">
+              <div class="db-progress-fill" id="profileProgress" style="width:40%"></div>
+            </div>
+            <span class="db-progress-label" id="profileProgressLabel">40%</span>
+          </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="db-card">
+          <div class="db-card-head">
+            <h2>👤 Personal Information</h2>
+            <p>Update your personal details</p>
+          </div>
+          <form id="profileForm" class="db-form">
+            <div class="db-form-row">
+              <div class="db-field"><label>Full Name</label><input type="text" id="inpFullName" placeholder="Your full name" required></div>
+              <div class="db-field"><label>Phone Number</label><input type="tel" id="inpPhone" placeholder="+94 77 123 4567"></div>
+            </div>
+            <div class="db-form-row">
+              <div class="db-field"><label>Email Address</label><input type="email" id="inpEmail" disabled></div>
+              <div class="db-field"><label>Country</label><input type="text" id="inpCountry" placeholder="Sri Lanka"></div>
+            </div>
+            <div class="db-form-row">
+              <div class="db-field full"><label>Address</label><input type="text" id="inpAddress" placeholder="Your address"></div>
+            </div>
+            <div class="db-form-actions">
+              <button type="submit" class="db-btn primary">Save Changes</button>
+              <button type="reset" class="db-btn ghost">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="db-card">
+          <div class="db-card-head">
+            <h2>🔒 Change Password</h2>
+          </div>
+          <form id="passwordForm" class="db-form">
+            <div class="db-field"><label>Current Password</label><input type="password" id="pwCurrent" placeholder="Enter current password" required></div>
+            <div class="db-form-row">
+              <div class="db-field"><label>New Password</label><input type="password" id="pwNew" placeholder="Min 6 characters" required minlength="6"></div>
+              <div class="db-field"><label>Confirm Password</label><input type="password" id="pwConfirm" placeholder="Repeat password" required></div>
+            </div>
+            <div class="db-form-actions">
+              <button type="submit" class="db-btn primary">Update Password</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Notifications -->
+        <div class="db-card">
+          <div class="db-card-head"><h2>🔔 Notifications</h2></div>
+          <div class="db-toggle-list">
+            <div class="db-toggle-item">
+              <div><strong>Email Notifications</strong><p>Booking confirmations and updates via email</p></div>
+              <label class="db-switch"><input type="checkbox" checked><span class="db-slider"></span></label>
+            </div>
+            <div class="db-toggle-item">
+              <div><strong>Promotional Offers</strong><p>Special deals and discount notifications</p></div>
+              <label class="db-switch"><input type="checkbox"><span class="db-slider"></span></label>
+            </div>
+            <div class="db-toggle-item">
+              <div><strong>Travel Reminders</strong><p>Reminders before your trip start date</p></div>
+              <label class="db-switch"><input type="checkbox" checked><span class="db-slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="db-card db-danger-card">
+          <div class="db-card-head"><h2>⚠️ Danger Zone</h2></div>
+          <p class="db-danger-text">Once you delete your account, all data will be permanently removed. This action cannot be undone.</p>
+          <button class="db-btn danger">Delete Account</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══════════ BOOKING DETAIL MODAL ══════════ -->
+  <div class="db-modal-overlay" id="detailModal">
+    <div class="db-modal">
+      <div class="db-modal-header">
+        <h3 id="detailTitle">Trip Details</h3>
+        <button class="db-modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="db-modal-body" id="detailBody"></div>
+      <div class="db-modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ EDIT BOOKING MODAL ══════════ -->
+  <div class="db-modal-overlay" id="editModal">
+    <div class="db-modal lg">
+      <div class="db-modal-header">
+        <h3>✏️ Edit Booking</h3>
+        <button class="db-modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <div class="db-modal-body">
+        <form id="editBookingForm" class="db-form">
+          <input type="hidden" id="editBookingId">
+          <div class="db-form-row">
+            <div class="db-field">
+              <label>Start Date</label>
+              <input type="date" id="editStartDate" required>
+            </div>
+            <div class="db-field">
+              <label>End Date</label>
+              <input type="date" id="editEndDate" required>
+            </div>
+          </div>
+          <div class="db-form-row">
+            <div class="db-field">
+              <label>Number of Guests</label>
+              <input type="number" id="editGuests" min="1" max="20" required>
+            </div>
+            <div class="db-field">
+              <label>Total Amount (LKR)</label>
+              <input type="number" id="editAmount" min="0" required>
+            </div>
+          </div>
+          <div class="db-edit-info">
+            <p>📋 <strong>Package:</strong> <span id="editPackageName">-</span></p>
+            <p>🧑‍💼 <strong>Guide:</strong> <span id="editGuideName">-</span></p>
+          </div>
+        </form>
+      </div>
+      <div class="db-modal-footer">
+        <button class="db-btn ghost" onclick="document.getElementById('editModal').classList.remove('open')">Cancel</button>
+        <button class="db-btn primary" id="saveEditBtn">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ DELETE CONFIRM MODAL ══════════ -->
+  <div class="db-modal-overlay" id="deleteModal">
+    <div class="db-modal sm">
+      <div class="db-modal-header">
+        <h3>🗑️ Delete Booking</h3>
+        <button class="db-modal-close" id="closeDeleteModal">&times;</button>
+      </div>
+      <div class="db-modal-body" style="text-align:center;padding:2rem">
+        <div style="font-size:3rem;margin-bottom:1rem">⚠️</div>
+        <h4 style="margin-bottom:.5rem">Are you sure?</h4>
+        <p style="color:var(--text-secondary)">This booking will be permanently deleted. This action cannot be undone.</p>
+        <input type="hidden" id="deleteBookingId">
+      </div>
+      <div class="db-modal-footer" style="justify-content:center;gap:1rem">
+        <button class="db-btn ghost" onclick="document.getElementById('deleteModal').classList.remove('open')">Cancel</button>
+        <button class="db-btn danger" id="confirmDeleteBtn">🗑️ Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="db-toast" id="toast"></div>
+
+  <script src="profile.js?v=4"></script>
+</body>
+</html>

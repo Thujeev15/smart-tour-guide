@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Package Details – SmartTour Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="package-details.css?v=2" />
+</head>
+<body>
+
+  <!-- ═══ TOP NAV ═══ -->
+  <nav class="pd-nav">
+    <a href="index.html" class="pd-brand">Smart<span>Tour</span></a>
+    <div class="pd-nav-links">
+      <a href="index.html#packages">Packages</a>
+      <a href="index.html#guides">Guides</a>
+    </div>
+    <div class="pd-nav-auth" id="navAuth">
+      <button class="pd-btn-signin" id="navSignIn" onclick="openAuth()">Sign In</button>
+      <div class="pd-profile-drop" id="profileDrop" style="display:none">
+        <button class="pd-profile-btn" id="profileBtn">
+          <span class="pd-avatar" id="profAvatar">U</span>
+          <span id="profName">User</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO IMAGE GALLERY ═══ -->
+  <section class="pd-hero">
+    <div class="pd-hero-gallery" id="heroGallery">
+      <div class="pd-hero-main">
+        <img id="heroMainImg" src="" alt="Package main image" />
+        <div class="pd-hero-overlay">
+          <span class="pd-hero-badge" id="heroBadge">Popular</span>
+        </div>
+        <button class="pd-hero-arrow left" id="prevImg">&#10094;</button>
+        <button class="pd-hero-arrow right" id="nextImg">&#10095;</button>
+      </div>
+      <div class="pd-hero-thumbs" id="heroThumbs"></div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTENT ═══ -->
+  <main class="pd-main">
+    <!-- Left: Details -->
+    <div class="pd-details">
+      <!-- Title & Meta -->
+      <div class="pd-title-block">
+        <div class="pd-tags" id="pdTags"></div>
+        <h1 id="pdTitle">Package Title</h1>
+        <p class="pd-destinations" id="pdDestinations"></p>
+        <div class="pd-meta-row">
+          <div class="pd-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="pdDuration">0 Days</span>
+          </div>
+          <div class="pd-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span id="pdRating">4.8</span>
+          </div>
+          <div class="pd-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span id="pdReviewCount">0 reviews</span>
+          </div>
+          <div class="pd-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="pdLocationCount">0 locations</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="pd-section-card">
+        <h2>About This Tour</h2>
+        <p class="pd-description" id="pdDescription"></p>
+      </div>
+
+      <!-- Day-by-Day Itinerary -->
+      <div class="pd-section-card">
+        <h2>Day-by-Day Itinerary</h2>
+        <div class="pd-itinerary" id="pdItinerary"></div>
+      </div>
+
+      <!-- What's Included -->
+      <div class="pd-section-card">
+        <h2>What's Included</h2>
+        <div class="pd-included-grid">
+          <div class="pd-inc-item yes"><span class="pd-inc-icon">✓</span> Accommodation</div>
+          <div class="pd-inc-item yes"><span class="pd-inc-icon">✓</span> Breakfast & Dinner</div>
+          <div class="pd-inc-item yes"><span class="pd-inc-icon">✓</span> Transport (AC Vehicle)</div>
+          <div class="pd-inc-item yes"><span class="pd-inc-icon">✓</span> Tour Guide</div>
+          <div class="pd-inc-item yes"><span class="pd-inc-icon">✓</span> Entrance Fees</div>
+          <div class="pd-inc-item yes"><span class="pd-inc-icon">✓</span> Airport Pickup</div>
+          <div class="pd-inc-item no"><span class="pd-inc-icon">✕</span> International Flights</div>
+          <div class="pd-inc-item no"><span class="pd-inc-icon">✕</span> Personal Expenses</div>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="pd-section-card">
+        <h2>Tour Gallery</h2>
+        <div class="pd-gallery-grid" id="pdGalleryGrid"></div>
+      </div>
+    </div>
+
+    <!-- Right: Booking Sidebar -->
+    <aside class="pd-sidebar">
+      <!-- Price Card -->
+      <div class="pd-price-card" id="pdPriceCard">
+        <div class="pd-price-top">
+          <span class="pd-price-label">Price per person</span>
+          <div class="pd-price-amount">
+            <span class="pd-currency">LKR</span>
+            <span class="pd-price-value" id="pdPrice">0</span>
+          </div>
+        </div>
+
+        <!-- Date Selection -->
+        <div class="pd-book-form" id="pdBookForm">
+          <div class="pd-form-group">
+            <label>Start Date</label>
+            <input type="date" id="bookStartDate" />
+          </div>
+          <div class="pd-form-group">
+            <label>End Date</label>
+            <input type="date" id="bookEndDate" />
+          </div>
+          <div class="pd-form-group">
+            <label>Guests</label>
+            <div class="pd-guest-picker">
+              <button type="button" class="pd-guest-btn" id="guestMinus">−</button>
+              <span id="guestCount">1</span>
+              <button type="button" class="pd-guest-btn" id="guestPlus">+</button>
+            </div>
+          </div>
+
+          <!-- Guide Selection -->
+          <div class="pd-form-group">
+            <label>Choose a Guide <span class="pd-optional">(optional)</span></label>
+            <div class="pd-guide-list" id="pdGuideList">
+              <div class="pd-guide-loading">Loading guides...</div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="pd-summary">
+            <div class="pd-summary-row">
+              <span>Package × <span id="sumGuests">1</span></span>
+              <span id="sumBase">LKR 0</span>
+            </div>
+            <div class="pd-summary-row" id="guideRow" style="display:none">
+              <span>Guide Fee</span>
+              <span id="sumGuide">LKR 5,000</span>
+            </div>
+            <div class="pd-summary-divider"></div>
+            <div class="pd-summary-row total">
+              <span>Total</span>
+              <span id="sumTotal">LKR 0</span>
+            </div>
+          </div>
+
+          <button class="pd-book-btn" id="bookNowBtn">
+            <span>Book Now</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="pd-secure-note">🔒 Secure booking · Free cancellation up to 48h</p>
+        </div>
+      </div>
+
+      <!-- Guide Preview Card (shows when selected) -->
+      <div class="pd-selected-guide-card" id="selectedGuideCard" style="display:none">
+        <div class="pd-sg-header">
+          <img id="sgPhoto" src="" alt="Guide" />
+          <div>
+            <h4 id="sgName">Guide Name</h4>
+            <p id="sgSpec">Specialization</p>
+          </div>
+        </div>
+        <div class="pd-sg-detail">
+          <span>⭐ <span id="sgRating">4.9</span></span>
+          <span>💬 <span id="sgReviews">0</span> reviews</span>
+          <span>🗣️ <span id="sgLangs">English</span></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ═══ PAYMENT METHOD MODAL ═══ -->
+  <div class="pd-modal-overlay" id="paymentModal">
+    <div class="pd-modal-card payment-modal">
+      <button class="payment-close-btn" id="cancelPaymentBtn">×</button>
+      
+      <div class="payment-header">
+        <h2>Payment Details</h2>
+        <div class="payment-secure-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Secure Payment
+        </div>
+      </div>
+
+      <!-- Payment Method Tabs -->
+      <div class="payment-tabs">
+        <button class="payment-tab active" data-method="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>
+          </svg>
+          Credit Card
+        </button>
+        <button class="payment-tab" data-method="online">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          Online Pay
+        </button>
+        <button class="payment-tab" data-method="cash">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>
+          </svg>
+          Cash
+        </button>
+      </div>
+
+      <!-- Card Payment Form -->
+      <div class="payment-form" id="cardForm">
+        <!-- Card Type Selection -->
+        <div class="card-type-section">
+          <label class="section-label">Select Card Type</label>
+          <div class="card-type-options">
+            <label class="card-type-option">
+              <input type="radio" name="cardType" value="visa" checked />
+              <div class="card-type-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" />
+              </div>
+            </label>
+            <label class="card-type-option">
+              <input type="radio" name="cardType" value="mastercard" />
+              <div class="card-type-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" />
+              </div>
+            </label>
+            <label class="card-type-option">
+              <input type="radio" name="cardType" value="amex" />
+              <div class="card-type-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="AMEX" />
+              </div>
+            </label>
+            <label class="card-type-option">
+              <input type="radio" name="cardType" value="discover" />
+              <div class="card-type-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Discover_Card_logo.svg" alt="Discover" />
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Card Preview -->
+        <div class="card-preview" id="cardPreview">
+          <div class="card-preview-bg"></div>
+          <div class="card-preview-content">
+            <div class="card-preview-top">
+              <div class="card-chip">
+                <div class="chip-line"></div>
+                <div class="chip-line"></div>
+                <div class="chip-line"></div>
+              </div>
+              <div class="card-brand-logo" id="cardBrandLogo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" id="brandLogoImg" />
+              </div>
+            </div>
+            <div class="card-number-preview" id="cardNumberPreview">•••• •••• •••• ••••</div>
+            <div class="card-preview-bottom">
+              <div class="card-holder-preview">
+                <span>CARD HOLDER</span>
+                <div id="cardHolderPreview">YOUR NAME</div>
+              </div>
+              <div class="card-expiry-preview">
+                <span>EXPIRES</span>
+                <div id="cardExpiryPreview">MM/YY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Form Fields -->
+        <div class="card-form-fields">
+          <div class="form-field">
+            <label>Card Number</label>
+            <div class="input-with-icon">
+              <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" />
+              <span class="input-icon" id="cardTypeIcon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="" />
+              </span>
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label>Cardholder Name</label>
+            <input type="text" id="cardHolder" placeholder="Enter name on card" autocomplete="cc-name" />
+          </div>
+          
+          <div class="form-row">
+            <div class="form-field">
+              <label>Expiry Date</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp" />
+            </div>
+            <div class="form-field">
+              <label>CVV</label>
+              <div class="input-with-icon">
+                <input type="password" id="cardCvv" placeholder="•••" maxlength="4" autocomplete="cc-csc" />
+                <span class="input-icon cvv-help" title="3-digit code on back of card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online Payment Form -->
+      <div class="payment-form hidden" id="onlineForm">
+        <label class="section-label">Choose Payment Method</label>
+        <div class="online-options">
+          <label class="online-option">
+            <input type="radio" name="onlineMethod" value="paypal" checked />
+            <div class="online-option-box">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" />
+              <span>PayPal</span>
+            </div>
+          </label>
+          <label class="online-option">
+            <input type="radio" name="onlineMethod" value="googlepay" />
+            <div class="online-option-box">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" />
+              <span>Google Pay</span>
+            </div>
+          </label>
+          <label class="online-option">
+            <input type="radio" name="onlineMethod" value="applepay" />
+            <div class="online-option-box">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+              <span>Apple Pay</span>
+            </div>
+          </label>
+          <label class="online-option">
+            <input type="radio" name="onlineMethod" value="stripe" />
+            <div class="online-option-box">
+              <svg viewBox="0 0 24 24" fill="#635bff"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z"/></svg>
+              <span>Stripe</span>
+            </div>
+          </label>
+        </div>
+        <p class="redirect-note">You will be redirected to complete payment securely.</p>
+      </div>
+
+      <!-- Cash Payment Form -->
+      <div class="payment-form hidden" id="cashForm">
+        <div class="cash-payment-info">
+          <div class="cash-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M6 12h.01M18 12h.01"/>
+            </svg>
+          </div>
+          <h3>Pay on Arrival</h3>
+          <p>Pay in cash when your tour begins. Please bring exact amount.</p>
+          <div class="cash-features">
+            <div class="cash-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>No advance payment</div>
+            <div class="cash-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pay at tour start</div>
+            <div class="cash-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Confirmation via email</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <div class="summary-title">Order Summary</div>
+        <div class="summary-items" id="paymentSummary"></div>
+      </div>
+
+      <!-- Submit Button -->
+      <button class="payment-submit-btn" id="confirmPaymentBtn">
+        <span class="btn-text">Complete Payment</span>
+        <span class="btn-amount" id="submitAmount">LKR 0</span>
+      </button>
+
+      <div class="payment-footer">
+        <div class="security-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <span>SSL Secured</span>
+        </div>
+        <div class="accepted-cards">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="AMEX" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BOOKING SUCCESS MODAL ═══ -->
+  <div class="pd-modal-overlay" id="successModal">
+    <div class="pd-modal-card">
+      <div class="pd-modal-icon">🎉</div>
+      <h2>Order Confirmed!</h2>
+      <p>Your Sri Lanka adventure is booked. Check your email for confirmation details.</p>
+      <div class="pd-modal-details" id="modalDetails"></div>
+      <div class="pd-modal-actions">
+        <a href="profile.html#trips" class="pd-modal-btn primary">View My Trips</a>
+        <button class="pd-modal-btn secondary" onclick="document.getElementById('successModal').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="package-details.js?v=5"></script>
+</body>
+</html>
